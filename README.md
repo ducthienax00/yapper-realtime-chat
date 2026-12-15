@@ -6,15 +6,16 @@
 ![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose-47A248?logo=mongodb&logoColor=white)
 ![Socket.IO](https://img.shields.io/badge/Socket.IO-4.8-010101?logo=socket.io&logoColor=white)
 
-A full-stack real-time messaging web application supporting 1-on-1 chats, group conversations, friend requests, and media sharing.
+A full-stack real-time messaging web application supporting 1-on-1 chats, group conversations, friend requests, and media sharing — built with a clean, minimalist UI.
 
 ## ✨ Key Features
 
 - **Realtime Messaging:** Instant 1-on-1 and group chat powered by Socket.IO.
+- **Minimalist Dual-Theme UI:** Light mode with vibrant **Orange** accents and Dark mode with a **Dark Blue** palette, switchable directly from the sidebar.
 - **Authentication & Security:** Register/login with JWT, `bcrypt` password hashing, and HTTP-only cookies.
 - **Friend System:** Send, accept, and manage friend requests.
 - **Media & Emoji Support:** Upload avatars/images via Multer & Cloudinary; send emojis with Emoji Mart.
-- **Smooth Chat UX:** Infinite scroll pagination for message history, Dark/Light mode, and form validation with React Hook Form + Zod.
+- **Smooth Chat UX:** Infinite scroll pagination for message history, responsive sidebar, and form validation with React Hook Form + Zod.
 - **API Documentation:** Interactive REST API docs available at `/api-docs` via Swagger UI.
 
 ## 🛠️ Tech Stack
@@ -35,8 +36,9 @@ A full-stack real-time messaging web application supporting 1-on-1 chats, group 
 │       ├── swagger.json    # OpenAPI / Swagger documentation
 │       └── server.js       # App entry point
 ├── frontend/
+│   ├── public/             # Static assets & Yapper SVG logo
 │   └── src/
-│       ├── components/     # UI components (chat, friendRequest, profile, ui...)
+│       ├── components/     # UI components (chat, friendRequest, profile, sidebar, ui...)
 │       ├── pages/          # SignInPage, SignUpPage, ChatAppPage
 │       ├── services/       # Axios API calls
 │       ├── stores/         # Zustand stores (auth, chat, friend, socket, theme, user)
@@ -52,12 +54,12 @@ cd backend
 npm install
 ```
 
-Create a `.env` file in `backend/` (see `backend/.env.example`):
+Create `backend/.env`:
 ```env
 PORT=5001
-MONGO_URI=your_mongodb_connection_string
-JWT_SECRET=your_jwt_secret
 CLIENT_URL=http://localhost:5173
+MONGODB_CONNECTIONSTRING=your_mongodb_connection_string
+ACCESS_TOKEN_SECRET=your_jwt_secret
 CLOUDINARY_CLOUD_NAME=your_cloud_name
 CLOUDINARY_API_KEY=your_api_key
 CLOUDINARY_API_SECRET=your_api_secret
@@ -71,7 +73,17 @@ npm run dev
 ### 2. Run Frontend
 ```bash
 cd frontend
-npm install
+npm install --legacy-peer-deps
+```
+
+Create `frontend/.env`:
+```env
+VITE_API_URL=http://localhost:5001/api
+VITE_SOCKET_URL=http://localhost:5001
+```
+
+Start the frontend dev server:
+```bash
 npm run dev
 ```
 

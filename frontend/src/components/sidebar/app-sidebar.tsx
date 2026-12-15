@@ -41,19 +41,32 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
             <SidebarMenuButton
               size="lg"
               asChild
-              className="bg-gradient-primary"
+              className="bg-gradient-primary hover:opacity-95 transition-opacity"
             >
               <a href="#">
                 <div className="flex w-full items-center px-2 justify-between">
-                  <h1 className="text-xl font-bold text-white">Moji</h1>
-                  <div className="flex items-center gap-2">
-                    <Sun className="size-4 text-white/80" />
+                  <div className="flex items-center gap-2.5">
+                    <img
+                      src="/logo.svg"
+                      alt="Yapper"
+                      className="size-7 rounded-lg bg-white/95 p-1 shadow-xs"
+                    />
+                    <h1 className="text-xl font-bold tracking-tight text-white">
+                      Yapper
+                    </h1>
+                  </div>
+                  <div
+                    className="flex items-center gap-1.5"
+                    onClick={(e) => e.preventDefault()}
+                  >
+                    <Sun className="size-4 text-white/85" />
                     <Switch
                       checked={isDark}
                       onCheckedChange={toggleTheme}
-                      className="data-[state=checked]:bg-background/80"
+                      aria-label="Chuyển chế độ sáng tối"
+                      className="cursor-pointer data-[state=checked]:bg-background/80"
                     />
-                    <Moon className="size-4 text-white/80" />
+                    <Moon className="size-4 text-white/85" />
                   </div>
                 </div>
               </a>
